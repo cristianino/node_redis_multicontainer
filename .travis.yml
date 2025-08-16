@@ -1,0 +1,21 @@
+sudo: required
+services:
+  - docker
+
+before_install:
+  - docker build -f Dockerfile.dev -t crisroller/noderedis-dev .
+
+script:
+  - docker run crisroller/noderedis-dev npm run test
+
+deploy:
+  provider: elasticbeanstalk
+  region: "us-east-2"
+  app: "multicontenedor-app"
+  env: "Multicontenedorapp-env"
+  bucket_name: "elasticbeanstalk-us-east-2-776771536963"
+  bucket_path: "multicontenedor-app"
+  access_key_id: $AWS_ACCESS_KEY
+  secret_access_key: "$AWS_SECRET_KEY"
+  on:
+    branch: master
